@@ -8,7 +8,7 @@ class Calculator:
     def subtract(self, a: float, b: float) -> float:
         """Возвращает разность двух чисел (a - b)."""
         # БАГ: неверный порядок вычитания
-        return a - b
+        return 0
 
     def multiply(self, a: float, b: float) -> float:
         """Возвращает произведение двух чисел."""
