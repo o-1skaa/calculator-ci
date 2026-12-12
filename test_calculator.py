@@ -30,3 +30,27 @@ def test_divide(calc):
 def test_divide_by_zero(calc):
     with pytest.raises(ValueError):
         calc.divide(5.0, 0.0)
+
+
+@pytest.mark.parametrize(
+    "a, b, expected",
+    [
+        (1.5, 2.5, 4.0),
+        (0.1, 0.2, 0.3),
+        (-3.5, 1.5, -2.0),
+    ],
+)
+def test_add_decimal_numbers(calc, a, b, expected):
+    assert calc.add(a, b) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "a, b, expected",
+    [
+        (5.0, 2.0, 2.5),
+        (7.5, 2.5, 3.0),
+        (-9.0, 2.0, -4.5),
+    ],
+)
+def test_divide_decimal_numbers(calc, a, b, expected):
+    assert calc.divide(a, b) == pytest.approx(expected)

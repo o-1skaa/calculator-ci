@@ -8,12 +8,12 @@ class Calculator:
     def subtract(self, a: float, b: float) -> float:
         """Возвращает разность двух чисел (a - b)."""
         # БАГ: неверный порядок вычитания
-        return b - a
+        return a - b
 
     def multiply(self, a: float, b: float) -> float:
         """Возвращает произведение двух чисел."""
         # БАГ: захардкоженный результат
-        return 4.0
+        return a * b
 
     def divide(self, a: float, b: float) -> float:
         """Возвращает частное от деления a на b.
@@ -22,6 +22,6 @@ class Calculator:
         """
         # БАГ: вместо исключения возвращает 0
         if b == 0:
-            return 0.0
+            raise ValueError("Cannot divide by zero")
 
         return a / b
